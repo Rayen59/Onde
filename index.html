@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Odyssée de l'Onde | Physique & Poésie</title>
+    
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true,
+            packages: {'[+]': ['base', 'ams', 'cmath', 'physics']}
+          },
+          options: {
+            ignoreHtmlClass: 'tex2jax_ignore',
+            processHtmlClass: 'tex2jax_process'
+          },
+          loader: {load: ['[tex]/ams', '[tex]/cmath', '[tex]/physics']}
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --text-light: #f4f4f9;
+            --accent: #00f2fe;
+            --accent-2: #4facfe;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-rgba: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* --- Arrière-plan Animé --- */
+        .wave-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* --- Conteneur Principal --- */
+        .main-container {
+            max-width: 900px;
+            width: 90%;
+            margin: 10vh 0;
+            z-index: 1;
+        }
+
+        /* --- Titre Spectaculaire --- */
+        .main-title {
+            text-align: center;
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+        .subtitle {
+            text-align: center;
+            font-weight: 300;
+            opacity: 0.8;
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* --- Cartes Style "Glassmorphism" --- */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-rgba);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0,242,254,0.15);
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Section Image --- */
+        .image-frame {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--border-rgba);
+            margin: 2rem 0;
+            transition: border-color 0.3s ease;
+        }
+        .image-frame:hover {
+            border-color: var(--accent);
+        }
+        .image-frame img {
+            width: 100%;
+            display: block;
+        }
+
+        /* --- Poésie --- */
+        .poeme {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: center;
+            color: #d1d5db;
+            white-space: pre-line; /* Respecte les retours à la ligne */
+        }
+
+        /* --- LaTeX & Formules --- */
+        .formula-block {
+            background: rgba(0,0,0,0.3);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            overflow-x: auto; /* Pour les mobiles */
+            border-left: 3px solid var(--accent-2);
+        }
+
+        /* Responsivité */
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.5rem; }
+            .card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wave-bg">
+        <svg width="100%" height="100%" version="1.1" xmlns="http://www.w3.org/2000/svg">
+            <defs></defs>
+            <path id="wave1" d="" fill="none" stroke="#00f2fe" stroke-width="1" />
+            <path id="wave2" d="" fill="none" stroke="#4facfe" stroke-width="1" opacity="0.5" />
+        </svg>
+    </div>
+
+    <div class="main-container">
+        <h1 class="main-title">L'Odyssée de l'Onde</h1>
+        <p class="subtitle">Quand la rigueur des mathématiques rencontre le souffle du poète.</p>
+
+        <div class="card">
+            <h2>I. Le Schéma Fondamental</h2>
+            <p>Toute étude commence par une observation. Voici le système dynamique que nous analysons, point de départ de la perturbation.</p>
+            <div class="image-frame">
+                <a href="https://ibb.co/fzjS6dfZ">
+                    <img src="https://i.ibb.co/S4FxYwbH/1773933925373.jpg" alt="Schéma Physique Original">
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>II. Le Chant de la Perturbation</h2>
+            <div class="poeme">
+                C'est un frisson léger qui naît dans le néant,
+                Une ride éphémère à la surface du temps.
+                Sans transporter la matière, elle voyage pourtant,
+                Messagère silencieuse des secrets de l'instant.
+
+                Elle danse, sinusoïde, entre l'ombre et la lumière,
+                Caressant l'éther ou faisant trembler la terre.
+                L'onde est le souffle pur, la mémoire éphémère,
+                Du choc initial qui bouscula la sphère.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>III. L'Ordre Mathématique</h2>
+            <p>Ce que le poète ressent, le physicien l'écrit. L'onde obéit à des lois strictes, dictées par l'espace et le temps.</p>
+            
+            <h3>1. L'Équation d'Onde de D'Alembert</h3>
+            <p>L'équation fondamentale qui régit la propagation d'une perturbation scalaire $\psi$ dans un milieu homogène :</p>
+            <div class="formula-block">
+                $$ \Delta \psi - \frac{1}{v^2} \frac{\partial^2 \psi}{\partial t^2} = 0 $$
+            </div>
+            <p>Où $\Delta$ est le Laplacien et $v$ est la vitesse de propagation.</p>
+
+            <h3>2. La Vibration Harmonique</h3>
+            <p>Une solution simple en une dimension est l'onde plane progressive harmonique :</p>
+            <div class="formula-block">
+                $$ \psi(x, t) = \Psi_0 \cos(\omega t - kx + \phi) $$
+            </div>
+            <p>Nous définissons le vecteur d'onde $k$ et la pulsation $\omega$ par :</p>
+            <div class="formula-block">
+                $$ k = \frac{2\pi}{\lambda} \quad , \quad \omega = 2\pi f = \frac{2\pi}{T} $$
+            </div>
+
+            <h3>3. L'Élégance Électromagnétique (Équations de Maxwell)</h3>
+            <p>Même la lumière est une onde, orchestrée par ces quatre piliers :</p>
+            <div class="formula-block">
+                $$
+                \begin{cases}
+                \div \vec{E} = \frac{\rho}{\varepsilon_0} & \text{(Maxwell-Gauss)} \\
+                \div \vec{B} = 0 & \text{(Maxwell-Flux)} \\
+                \rot \vec{E} = - \frac{\partial \vec{B}}{\partial t} & \text{(Maxwell-Faraday)} \\
+                \rot \vec{B} = \mu_0 \vec{j} + \mu_0 \varepsilon_0 \frac{\partial \vec{E}}{\partial t} & \text{(Maxwell-Ampère)}
+                \end{cases}
+                $$
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const wave1 = document.getElementById('wave1');
+        const wave2 = document.getElementById('wave2');
+        let t = 0;
+
+        function animate() {
+            t += 0.01;
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            let d1 = `M 0 ${height / 2}`;
+            let d2 = `M 0 ${height / 2 + 20}`;
+
+            for (let x = 0; x < width; x += 10) {
+                const y1 = height / 2 + Math.sin(x * 0.005 + t) * 50 + Math.sin(x * 0.01 + t) * 20;
+                const y2 = height / 2 + 20 + Math.sin(x * 0.005 - t) * 50;
+                d1 += ` L ${x} ${y1}`;
+                d2 += ` L ${x} ${y2}`;
+            }
+
+            wave1.setAttribute('d', d1);
+            wave2.setAttribute('d', d2);
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+  </html>
+  
